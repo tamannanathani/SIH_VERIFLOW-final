@@ -15,24 +15,19 @@ const SERVER_PORT = "5001";
  * Get the appropriate API base URL based on platform
  */
 const getApiBase = () => {
-  // Web build (expo web)
   if (Platform.OS === 'web') {
     return `http://${SERVER_IP}:${SERVER_PORT}`;
   }
 
-  // For Android physical devices, use the LAN IP address
-  // For Android emulator, you would need to use http://10.0.2.2:5001 instead
   if (Platform.OS === 'android') {
-    return `http://${SERVER_IP}:${SERVER_PORT}`;
+    // Use your LAN IP, not 10.0.2.2, for Expo Go
+    return "http://172.28.128.251:5001";
   }
 
-  // For iOS, you can use localhost if running on simulator
-  // or the server IP if running on physical device
   if (Platform.OS === 'ios') {
     return `http://${SERVER_IP}:${SERVER_PORT}`;
   }
 
-  // Default fallback
   return `http://${SERVER_IP}:${SERVER_PORT}`;
 };
 
